@@ -368,7 +368,7 @@ export default function Home() {
                   {!hydrated ? "Loading wallet tools…" : busy === "wallet" ? <><Spinner /> Loading wallet</> : <>Analyze wallet <ArrowRight aria-hidden="true" size={15} /></>}
                 </button>
               </form>
-              <p className="render-note">Wallet scans take a few seconds while live balances, prices, and quotes are checked.</p>
+              <p className="render-note">On the Oracle free tier, live wallet scans can take about 5 seconds. Provider response times vary.</p>
               {walletError && <p className="alert form-error" role="alert" id="wallet-error">{walletError}</p>}
               {demoNotice && <p className="alert form-error" role="status">{demoNotice}</p>}
               {demos.length > 0 && (

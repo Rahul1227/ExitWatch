@@ -2,6 +2,16 @@
 
 ExitWatch estimates how much of one Solana wallet holding you could sell for USDC within a discount you choose. Paste a public mainnet address, select a holding, and compare size-specific Jupiter quotes with a CoinGecko USD reference. The decision card shows the largest qualifying amount the app actually tested. It updates immediately when you change the limit.
 
+## Hackathon build and demo status
+
+The distinct feature built for the CoinGecko × Superteam Long Tail Solana Hackathon is wallet-to-position exit sizing: live Solana balances are priced with CoinGecko’s on-chain API, then checked against exact-size Jupiter quotes into USDC. The project history records the implementation beginning December 8, 2026, within the stated December 1–15 build window.
+
+- Live app: [ExitWatch on Oracle Cloud](http://129.159.234.10/). The public `/api/demos` endpoint returned HTTP 200 on December 9, 2026. The app currently uses HTTP; add a domain and TLS before treating this URL as production-grade.
+- Demo video: pending.
+- User trial and genuine live screenshots: pending. Screenshots below are labeled synthetic fixtures and are not evidence of current market results.
+
+This is a read-only estimate, not an executed trade or a promise that a route remains available. Each displayed sale size is an observed quote, and providers, liquidity, and prices can change.
+
 ## Screenshots
 
 These captures show the local app using labeled synthetic examples.
@@ -26,7 +36,7 @@ Open `http://localhost:3000`. On PowerShell, use `Copy-Item .env.example .env.lo
 
 | Environment variable | Purpose |
 | --- | --- |
-| `SOLANA_RPC_URL` | Solana mainnet JSON-RPC endpoint. Defaults to Solana's public endpoint for local use. Use a provisioned endpoint for a public deployment. |
+| `SOLANA_RPC_URL` | Solana mainnet JSON-RPC endpoint. Defaults to Solana's public endpoint for local use. Set a provisioned endpoint for a public deployment. |
 | `COINGECKO_API_KEY` | Pro key with on-chain Analyst access. Set it server-side to calculate the discount and load pool context. |
 | `JUPITER_API_KEY` | Server-side Swap V2 key. The keyless API has a lower throughput budget. |
 | `EXITWATCH_LIQUID_DEMO_OWNER`, `EXITWATCH_LIQUID_DEMO_ASSET` | Override the liquid shortcut with a verified public wallet and asset ID. |
@@ -34,7 +44,7 @@ Open `http://localhost:3000`. On PowerShell, use `Copy-Item .env.example .env.lo
 | `EXITWATCH_ENABLE_FIXTURES` | Set to `1` to run labeled synthetic examples locally. |
 | `EXITWATCH_CLIENT_IP_HEADER` | Client-IP header overwritten by your trusted reverse proxy. With no header configured, requests share the anonymous bucket. |
 
-Asset IDs are `native` for SOL, `spl-token:<mint>` for classic SPL holdings, and `token-2022:<mint>` for Token-2022 holdings. Synthetic fixtures are useful for checking the UI and arithmetic without credentials. The wallet address field always uses live data unless a fixture shortcut was explicitly selected.
+Asset IDs are `native` for SOL, `spl-token:<mint>` for classic SPL holdings, and `token-2022:<mint>` for Token-2022 holdings. Synthetic fixtures are useful for checking the UI and arithmetic without credentials. The wallet address field always uses live data unless a fixture shortcut was explicitly selected. On the Oracle free tier, live wallet scans can take about 5 seconds; provider response times vary.
 
 The built-in live shortcuts load native SOL and PQC from public Solana addresses. Results vary as holdings, prices, and liquidity change. [SOL wallet](https://explorer.solana.com/address/H4yiPhdSsmSMJTznXzmZvdqWuhxDRzzkoQMEWXZ6agFZ) · [PQC wallet](https://explorer.solana.com/address/7dD5QNHJnrXt2HyFKLLcbu7ogd1VQ7sHxDoKu1SKXTa4)
 
