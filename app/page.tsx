@@ -364,6 +364,9 @@ export default function Home() {
                   {busy === "wallet" ? <><Spinner /> Loading wallet</> : <>Analyze wallet <ArrowRight aria-hidden="true" size={15} /></>}
                 </button>
               </form>
+              {process.env.NEXT_PUBLIC_EXITWATCH_RENDER_FREE === "1" && (
+                <p className="render-note">Hosted on Render Free. Allow about 5 seconds for a scan. After inactivity, the first visit can take about a minute while the server wakes up.</p>
+              )}
               {walletError && <p className="alert form-error" role="alert" id="wallet-error">{walletError}</p>}
               {demoNotice && <p className="alert form-error" role="status">{demoNotice}</p>}
               {demos.length > 0 && (

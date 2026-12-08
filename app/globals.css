@@ -70,6 +70,7 @@ h3 { font-size: 1rem; font-weight: 620; }
 .button.primary { background: var(--mint); color: var(--mint-ink); border-color: var(--mint); min-height: 42px; }
 .button.primary:hover:not(:disabled) { background: #bdffdf; color: var(--mint-ink); }
 .wallet-form .button { margin-top: 10px; }
+.render-note { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .examples { border-top: 1px solid var(--border); padding-top: 17px; margin-top: 20px; }
 .example-grid { display: grid; gap: 7px; margin-top: 8px; }
 .example { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; text-align: left; width: 100%; padding: 9px 10px; border: 1px solid var(--border); background: var(--raised); border-radius: 7px; font-size: 13px; }

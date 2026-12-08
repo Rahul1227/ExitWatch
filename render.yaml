@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: exitwatch
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0
+    healthCheckPath: /api/demos
+    envVars:
+      - key: NODE_VERSION
+        value: 24.x
+      - key: NEXT_PUBLIC_EXITWATCH_RENDER_FREE
+        value: "1"
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: JUPITER_API_KEY
+        sync: false

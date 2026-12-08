@@ -81,4 +81,6 @@ The live probe requires at least two successful quotes and a fresh price snapsho
 
 ## Deployment
 
+The Render Blueprint runs a single Node.js service on Render Free and prompts for the server-side provider settings. Visitors see an estimate for normal scans and a note about the first request after the service sleeps. [Deploy ExitWatch to Render](https://render.com/deploy?repo=https://github.com/Rahul1227/ExitWatch)
+
 Deploy as a Node.js application using `npm run build` and `npm run start`. Run one application instance for the current in-process request limits, provider budgets, cache, and refinement state. A multi-instance deployment requires a shared store for those controls. Set server credentials in the host's secret settings and configure a trusted proxy header for public per-client quotas. Validate both examples again from the hosted URL before recording the submission video.
