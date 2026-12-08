@@ -1,0 +1,83 @@
+export const SOL_MINT = "So11111111111111111111111111111111111111112";
+export const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+export const USDC_DECIMALS = 6;
+export const QUOTE_MAX_AGE_MS = 30_000;
+export const PRICE_MAX_AGE_MS = 60_000;
+
+export type Mode = "live" | "fixture";
+export type Program = "native" | "spl-token" | "token-2022";
+export type AssetStatus = "supported" | "output-asset" | "frozen" | "unsupported";
+export type RawBalance = {
+  id: string;
+  mint: string;
+  program: Program;
+  decimals: number;
+  atoms: string;
+  eligibleAtoms: string;
+  frozenAtoms: string;
+  accountCount: number;
+  status: AssetStatus;
+  notes: string[];
+};
+export type BalanceResult = { balances: RawBalance[]; gaps: string[]; retrievedAt: number };
+export type Price = { usd: string; upstreamAt?: number };
+export type PriceSnapshot = { prices: Record<string, Price>; retrievedAt: number; gaps?: string[] };
+export type Pool = { address: string; name: string; dex?: string; reserveUsd?: string; volume24hUsd?: string };
+export type RouteHop = { label?: string; poolAddress?: string; routeAddress?: string; inputMint?: string; outputMint?: string; bps?: number };
+export type Quote = {
+  inputMint: string;
+  outputMint: string;
+  inputAtoms: string;
+  outputAtoms: string;
+  retrievedAt: number;
+  expiresAt?: number;
+  route: RouteHop[];
+  router?: string;
+  priceImpactPct?: string;
+  slippageBps?: number;
+  otherAmountThresholdAtoms?: string;
+  feeBps?: number;
+  feeMint?: string;
+  platformFeeAtoms?: string;
+  platformFeeMint?: string;
+  signatureFeeLamports?: number;
+  prioritizationFeeLamports?: number;
+  rentFeeLamports?: number;
+};
+export interface Providers {
+  fetchSolanaBalances(owner: string): Promise<BalanceResult>;
+  fetchCoinGeckoPrices(mints: string[]): Promise<PriceSnapshot>;
+  fetchTopPools(mint: string): Promise<Pool[]>;
+  fetchPoolDetails(address: string): Promise<Pool | null>;
+  fetchJupiterQuote(inputMint: string, inputAtoms: string, deadline?: number): Promise<Quote | null>;
+}
+export type Asset = RawBalance & { name: string; symbol?: string; reference?: Price; markedUsd?: string };
+export type Wallet = { owner: string; mode: Mode; assets: Asset[]; retrievedAt: number; referenceAt?: number; gaps: string[] };
+export type SampleStatus = "quoted" | "no-route" | "provider-error" | "budget" | "missing-reference" | "stale-reference";
+export type Sample = {
+  inputAtoms: string;
+  inputTokens: string;
+  sizePct: string;
+  markedUsd?: string;
+  quotedUsdc?: string;
+  discountPct?: string;
+  status: SampleStatus;
+  reason?: string;
+  quote?: Quote;
+};
+export type Scan = {
+  id: string;
+  mode: Mode;
+  asset: Asset;
+  reference?: PriceSnapshot;
+  samples: Sample[];
+  topPools: Pool[];
+  matchedPools: Pool[];
+  completedAt: number;
+  expiresAt?: number;
+  gaps: string[];
+  partial: boolean;
+  canRefine: boolean;
+};
+export type ScanInput = { owner: string; assetId: string; thresholdBps: number; scanId?: string };
+export type Demo = { id: string; label: string; description: string; owner: string; assetId?: string; mode: Mode };
