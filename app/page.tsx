@@ -3,7 +3,7 @@
 import Decimal from "decimal.js";
 import { Activity, ArrowDown, ArrowDownRight, ArrowRight, ChartNoAxesCombined, ExternalLink, RefreshCw, Wallet as WalletIcon } from "lucide-react";
 import Link from "next/link";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isSolanaAddress } from "../lib/address";
 import { atomicToDecimal, sampleQualifies } from "../lib/math";
 import { largestQualifying, refinementProbe } from "../lib/probes";
@@ -13,6 +13,9 @@ import { formatNumber, formatPercent, formatUsd, shortAddress } from "./componen
 import { QuoteChart } from "./components/quote-chart";
 
 const DEFAULT_THRESHOLD = "2";
+const subscribeToHydration = () => () => {};
+const clientHydration = () => true;
+const serverHydration = () => false;
 const STATUS: Record<Asset["status"], string> = {
   supported: "Quote eligible",
   "output-asset": "Already in USDC",
@@ -188,6 +191,7 @@ function QuoteTable({ scan, chosen, isQualified, stale, validThreshold, onEviden
 }
 
 export default function Home() {
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydration, serverHydration);
   const [owner, setOwner] = useState("");
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [demos, setDemos] = useState<Demo[]>([]);
@@ -359,14 +363,12 @@ export default function Home() {
               </div>
               <form className="wallet-form" onSubmit={onSubmit}>
                 <label className="field-label" htmlFor="wallet-address">Public Solana address</label>
-                <input className="text-input" id="wallet-address" type="text" placeholder="Paste wallet address" value={owner} onChange={(event) => { setOwner(event.target.value); setWalletError(""); }} spellCheck={false} autoComplete="off" autoCapitalize="none" maxLength={60} aria-invalid={Boolean(walletError) && !isSolanaAddress(owner.trim())} aria-describedby={walletError ? "wallet-error" : undefined} />
-                <button type="submit" className="button primary" disabled={Boolean(busy)}>
-                  {busy === "wallet" ? <><Spinner /> Loading wallet</> : <>Analyze wallet <ArrowRight aria-hidden="true" size={15} /></>}
+                <input className="text-input" id="wallet-address" type="text" placeholder="Paste wallet address" value={owner} onChange={(event) => { setOwner(event.target.value); setWalletError(""); }} disabled={!hydrated} spellCheck={false} autoComplete="off" autoCapitalize="none" maxLength={60} aria-invalid={Boolean(walletError) && !isSolanaAddress(owner.trim())} aria-describedby={walletError ? "wallet-error" : undefined} />
+                <button type="submit" className="button primary" disabled={!hydrated || Boolean(busy)}>
+                  {!hydrated ? "Loading wallet tools…" : busy === "wallet" ? <><Spinner /> Loading wallet</> : <>Analyze wallet <ArrowRight aria-hidden="true" size={15} /></>}
                 </button>
               </form>
-              {process.env.NEXT_PUBLIC_EXITWATCH_RENDER_FREE === "1" && (
-                <p className="render-note">Hosted on Render Free. Allow about 5 seconds for a scan. After inactivity, the first visit can take about a minute while the server wakes up.</p>
-              )}
+              <p className="render-note">Wallet scans take a few seconds while live balances, prices, and quotes are checked.</p>
               {walletError && <p className="alert form-error" role="alert" id="wallet-error">{walletError}</p>}
               {demoNotice && <p className="alert form-error" role="status">{demoNotice}</p>}
               {demos.length > 0 && (

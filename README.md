@@ -81,6 +81,10 @@ The live probe requires at least two successful quotes and a fresh price snapsho
 
 ## Deployment
 
-The Render Blueprint runs a single Node.js service on Render Free and prompts for the server-side provider settings. Visitors see an estimate for normal scans and a note about the first request after the service sleeps. [Deploy ExitWatch to Render](https://render.com/deploy?repo=https://github.com/Rahul1227/ExitWatch)
+### Oracle Cloud Infrastructure
 
-Deploy as a Node.js application using `npm run build` and `npm run start`. Run one application instance for the current in-process request limits, provider budgets, cache, and refinement state. A multi-instance deployment requires a shared store for those controls. Set server credentials in the host's secret settings and configure a trusted proxy header for public per-client quotas. Validate both examples again from the hosted URL before recording the submission video.
+Deploy ExitWatch on an OCI Linux compute instance with Node.js 24 or later. Clone the repository, install dependencies, set the three provider credentials in `.env.local`, build, then run `npm run start -- --hostname 0.0.0.0` behind a TLS reverse proxy. The start process reads `PORT` through Next.js when provided by the deployment environment. Keep the instance to one application process for in-memory request limits, provider budgets, cache, and refinement state. Configure the OCI subnet security list and operating system firewall to allow public HTTPS traffic to the reverse proxy. Keep SSH restricted to your trusted source addresses.
+
+Configure a systemd service so Next.js starts at boot and restarts after failure. Set `WorkingDirectory` to the cloned repository and set the environment file to its `.env.local`. Set the service user to a dedicated non-root account.
+
+For Oracle's Always Free eligible instance types, confirm current account, region, and capacity eligibility in the OCI console before provisioning. [OCI Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
